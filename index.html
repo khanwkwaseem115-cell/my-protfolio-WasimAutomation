@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waseem Khan — AI Automation Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          heading: ['Syne', 'sans-serif'],
+          body: ['DM Sans', 'sans-serif'],
+        },
+        colors: {
+          brand: {
+            bg: '#040510',
+            cyan: '#00F5D4',
+            violet: '#8B5CF6',
+            pink: '#F472B6',
+            text: '#E8EAF6',
+          }
+        }
+      }
+    }
+  }
+</script>
+<style>
+  :root {
+    --cyan: #00F5D4;
+    --violet: #8B5CF6;
+    --pink: #F472B6;
+    --amber: #F59E0B;
+    --emerald: #10B981;
+    --bg: #040510;
+    --bg2: #07091a;
+    --surface: rgba(15,15,40,0.6);
+    --text: #E8EAF6;
+    --muted: rgba(232,234,246,0.5);
+    --glass: rgba(255,255,255,0.03);
+    --glass-border: rgba(255,255,255,0.08);
+    --shadow-color: rgba(0,0,0,0.5);
+    --nav-blur-bg: rgba(4,5,16,0.85);
+    --noise-opacity: 0.4;
+  }
+  html.light {
+    --bg: #eef2ff;
+    --bg2: #e4eaff;
+    --surface: rgba(255,255,255,0.7);
+    --text: #0c0e2a;
+    --muted: rgba(12,14,42,0.55);
+    --glass: rgba(255,255,255,0.45);
+    --glass-border: rgba(12,14,42,0.1);
+    --shadow-color: rgba(100,120,255,0.12);
+    --nav-blur-bg: rgba(238,242,255,0.9);
+    --noise-opacity: 0.15;
+  }
+  html.light body { background-color: var(--bg); }
+  html.light .orb { opacity: 0.18 !important; }
+  html.light canvas#particles { opacity: 0.35; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+    cursor: none;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 2px; }
+
+  /* Custom Cursor */
+  #cursor-dot {
+    position: fixed; top: 0; left: 0; width: 8px; height: 8px;
+    background: var(--cyan); border-radius: 50%;
+    box-shadow: 0 0 12px var(--cyan), 0 0 24px rgba(0,245,212,0.4);
+    pointer-events: none; z-index: 99999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, background 0.2s;
+  }
+  #cursor-ring {
+    position: fixed; top: 0; left: 0; width: 32px; height: 32px;
+    border: 1px solid rgba(0,245,212,0.5); border-radius: 50%;
+    pointer-events: none; z-index: 99998;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s, border-color 0.3s;
+  }
+  body.cursor-hover #cursor-dot { width: 12px; height: 12px; background: var(--violet); }
+  body.cursor-hover #cursor-ring { width: 44px; height: 44px; border-color: rgba(139,92,246,0.5); }
+
+  /* Glass */
+  .glass {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+  }
+  .glass-card {
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 18px;
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .glass-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(0,245,212,0.35);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(0,245,212,0.08);
+  }
+  .glass-card.violet-hover:hover { border-color: rgba(139,92,246,0.4); box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(139,92,246,0.1); }
+  .glass-card.pink-hover:hover { border-color: rgba(244,114,182,0.4); box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(244,114,182,0.1); }
+  .glass-card.amber-hover:hover { border-color: rgba(245,158,11,0.4); box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(245,158,11,0.1); }
+  .glass-card.emerald-hover:hover { border-color: rgba(16,185,129,0.4); box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(16,185,129,0.1); }
+
+  /* Typography */
+  h1, h2, h3, h4, .font-heading { font-family: 'Syne', sans-serif; }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, var(--cyan) 0%, var(--violet) 50%, var(--pink) 100%);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient-shift 4s ease infinite;
+  }
+  @keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Floating cards */
+  @keyframes float1 {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes float2 {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes float3 {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-18px); }
+  }
+  .float-1 { animation: float1 5s ease-in-out infinite; }
+  .float-2 { animation: float2 6.5s ease-in-out infinite; }
+  .float-3 { animation: float3 4.5s ease-in-out infinite; }
+
+  /* Pulse badge */
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0,245,212,0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(0,245,212,0); }
+  }
+  .pulse-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #22C55E;
+    box-shadow: 0 0 8px #22C55E;
+    animation: pulse-glow 2s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  /* Orbs */
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); pointer-events: none; opacity: 0.25;
+  }
+  @keyframes orb-drift1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(60px, -40px) scale(1.1); }
+    66% { transform: translate(-30px, 50px) scale(0.95); }
+  }
+  @keyframes orb-drift2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-70px, 30px) scale(1.15); }
+  }
+  @keyframes orb-drift3 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    40% { transform: translate(40px, 60px) scale(0.9); }
+    80% { transform: translate(-50px, -20px) scale(1.05); }
+  }
+  .orb-1 { animation: orb-drift1 12s ease-in-out infinite; }
+  .orb-2 { animation: orb-drift2 15s ease-in-out infinite; }
+  .orb-3 { animation: orb-drift3 10s ease-in-out infinite; }
+
+  /* Marquee */
+  .marquee-track { display: flex; width: max-content; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-track { animation: marquee 22s linear infinite; }
+  .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+  .revealed { opacity: 1; transform: translateY(0); }
+  .reveal-d1 { transition-delay: 0.1s; }
+  .reveal-d2 { transition-delay: 0.2s; }
+  .reveal-d3 { transition-delay: 0.3s; }
+  .reveal-d4 { transition-delay: 0.4s; }
+  .reveal-d5 { transition-delay: 0.5s; }
+  .reveal-d6 { transition-delay: 0.6s; }
+
+  /* Nav */
+  nav { transition: background 0.4s ease, backdrop-filter 0.4s ease; }
+  nav.scrolled {
+    background: var(--nav-blur-bg) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .nav-link {
+    position: relative; color: var(--muted);
+    transition: color 0.2s ease;
+    font-size: 0.875rem; letter-spacing: 0.02em;
+  }
+  .nav-link::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--cyan);
+    transition: width 0.3s cubic-bezier(0.22,1,0.36,1);
+  }
+  .nav-link:hover { color: var(--text); }
+  .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+  .nav-link.active { color: var(--text); }
+
+  /* Buttons */
+  .btn-primary {
+    background: linear-gradient(135deg, var(--cyan), var(--violet));
+    color: #040510; font-family: 'Syne', sans-serif; font-weight: 700;
+    border-radius: 12px; padding: 14px 28px;
+    box-shadow: 0 0 30px rgba(0,245,212,0.25);
+    transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease;
+    position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+  .btn-primary:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 0 50px rgba(0,245,212,0.4); }
+  .btn-primary:hover::before { transform: translateX(100%); }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--text); font-family: 'Syne', sans-serif; font-weight: 700;
+    border-radius: 12px; padding: 14px 28px;
+    transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), border-color 0.2s ease, box-shadow 0.2s ease;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { transform: translateY(-2px); border-color: rgba(0,245,212,0.4); box-shadow: 0 0 30px rgba(0,245,212,0.08); }
+  .btn-secondary:active { transform: scale(0.98); }
+  .btn-whatsapp {
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: white; font-family: 'Syne', sans-serif; font-weight: 700;
+    border-radius: 12px; padding: 14px 28px;
+    box-shadow: 0 0 30px rgba(37,211,102,0.25);
+    transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-whatsapp:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 0 50px rgba(37,211,102,0.35); }
+  .btn-email {
+    background: rgba(255,255,255,0.05); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.12); color: var(--text);
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    border-radius: 12px; padding: 14px 28px;
+    transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), border-color 0.2s ease;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-email:hover { transform: translateY(-2px); border-color: rgba(244,114,182,0.5); }
+
+  /* Tags */
+  .tag {
+    display: inline-block; padding: 4px 12px;
+    border-radius: 100px; font-size: 0.72rem;
+    font-weight: 500; letter-spacing: 0.04em;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--muted);
+  }
+  .tag-cyan { background: rgba(0,245,212,0.08); border-color: rgba(0,245,212,0.2); color: var(--cyan); }
+  .tag-violet { background: rgba(139,92,246,0.08); border-color: rgba(139,92,246,0.2); color: var(--violet); }
+  .tag-pink { background: rgba(244,114,182,0.08); border-color: rgba(244,114,182,0.2); color: var(--pink); }
+  .tag-amber { background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.2); color: var(--amber); }
+  .tag-emerald { background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.2); color: var(--emerald); }
+
+  /* Section headings */
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--cyan); font-family: 'Syne', sans-serif; font-weight: 700;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+    color: var(--text); line-height: 1.2; letter-spacing: -0.03em;
+  }
+
+  /* Skill bars */
+  .skill-bar-bg {
+    height: 6px; border-radius: 3px;
+    background: rgba(255,255,255,0.06);
+    overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%; border-radius: 3px; width: 0%;
+    background: linear-gradient(90deg, var(--cyan), var(--violet));
+    transition: width 1.2s cubic-bezier(0.22,1,0.36,1);
+    box-shadow: 0 0 8px rgba(0,245,212,0.4);
+  }
+
+  /* Portfolio card overlay */
+  .portfolio-card { position: relative; overflow: hidden; }
+  .portfolio-overlay {
+    position: absolute; inset: 0; border-radius: 18px;
+    background: linear-gradient(135deg, rgba(4,5,16,0.95), rgba(139,92,246,0.15));
+    backdrop-filter: blur(8px);
+    opacity: 0; transform: translateY(10px);
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22,1,0.36,1);
+    padding: 24px; display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .portfolio-card:hover .portfolio-overlay { opacity: 1; transform: translateY(0); }
+  .portfolio-card:hover { cursor: pointer; }
+
+  /* Modal */
+  #modal-backdrop {
+    position: fixed; inset: 0; z-index: 9990;
+    background: rgba(4,5,16,0.85); backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  #modal-backdrop.open { opacity: 1; pointer-events: all; }
+  #modal-box {
+    background: rgba(15,15,35,0.95); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px; padding: 40px; max-width: 680px; width: 100%;
+    max-height: 85vh; overflow-y: auto;
+    transform: scale(0.92); transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  #modal-backdrop.open #modal-box { transform: scale(1); }
+
+  /* Testimonial stars */
+  .stars { color: #F59E0B; letter-spacing: 2px; }
+
+  /* Theme toggle */
+  .theme-toggle {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--glass); border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .theme-toggle:hover { transform: rotate(20deg) scale(1.1); border-color: var(--cyan); }
+
+  /* Testimonial Slider */
+  .slider-viewport { overflow: hidden; position: relative; }
+  .slider-track {
+    display: flex; gap: 24px;
+    transition: transform 0.5s cubic-bezier(0.22,1,0.36,1);
+    will-change: transform;
+  }
+  .slider-track .slide {
+    flex: 0 0 calc(100% / 1.15);
+    max-width: 520px;
+  }
+  @media (min-width: 768px) {
+    .slider-track .slide { flex: 0 0 calc(100% / 2 - 12px); }
+  }
+  @media (min-width: 1024px) {
+    .slider-track .slide { flex: 0 0 calc(100% / 3 - 16px); }
+  }
+  .slider-btn {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--glass); border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text); font-size: 1rem;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .slider-btn:hover { border-color: var(--cyan); background: rgba(0,245,212,0.1); transform: scale(1.1); }
+  .slider-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--glass-border); cursor: pointer;
+    transition: background 0.3s, width 0.3s, border-radius 0.3s;
+  }
+  .slider-dot.active { background: var(--cyan); width: 24px; border-radius: 4px; }
+
+  /* Colorful card borders */
+  .card-cyan { border-top: 2px solid rgba(0,245,212,0.5); }
+  .card-violet { border-top: 2px solid rgba(139,92,246,0.5); }
+  .card-pink { border-top: 2px solid rgba(244,114,182,0.5); }
+  .card-amber { border-top: 2px solid rgba(245,158,11,0.5); }
+  .card-emerald { border-top: 2px solid rgba(16,185,129,0.5); }
+
+  /* Light mode overrides for specific elements */
+  html.light .section-label { color: var(--violet); }
+  html.light .nav-link { color: var(--muted); }
+  html.light .nav-link:hover, html.light .nav-link.active { color: var(--text); }
+  html.light .trust-pill { color: var(--muted); background: rgba(0,0,0,0.04); border-color: rgba(0,0,0,0.08); }
+  html.light #navbar { background: transparent; }
+  html.light .glass-card { box-shadow: 0 4px 30px var(--shadow-color); }
+
+  /* Trust strip logo pill */
+  .trust-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px; border-radius: 100px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.85rem; color: var(--muted); white-space: nowrap;
+    margin: 0 10px;
+  }
+
+  /* Section divider glow */
+  .section-glow {
+    position: absolute; width: 600px; height: 600px;
+    border-radius: 50%; filter: blur(120px); pointer-events: none;
+  }
+
+  /* Mobile nav */
+  #mobile-menu { display: none; }
+  #mobile-menu.open { display: flex; }
+
+  /* Urgency pill */
+  .urgency-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 20px; border-radius: 100px;
+    background: rgba(245,158,11,0.1);
+    border: 1px solid rgba(245,158,11,0.3);
+    font-size: 0.82rem; font-weight: 500; color: var(--amber);
+  }
+
+  /* Pricing featured */
+  .pricing-featured {
+    border-color: rgba(139,92,246,0.5) !important;
+    box-shadow: 0 0 60px rgba(139,92,246,0.15);
+  }
+
+  /* Cert card */
+  .cert-card { border-top: 2px solid; }
+  .cert-cyan { border-top-color: var(--cyan); }
+  .cert-violet { border-top-color: var(--violet); }
+  .cert-pink { border-top-color: var(--pink); }
+
+  /* Responsive helpers */
+  @media (max-width: 640px) {
+    .float-cards-container { display: none !important; }
+    .hero-stats { flex-wrap: wrap; gap: 16px !important; }
+    .hero-stats .stat-item { flex: 1 1 calc(50% - 8px); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- ═══════════════════════════════════════
+     NAV
+═══════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 px-6 lg:px-12 py-5">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#" class="font-heading font-extrabold text-2xl tracking-tight" style="color:var(--cyan);font-family:'Syne',sans-serif;">WK.</a>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#portfolio" class="nav-link">Portfolio</a>
+      <a href="#pricing" class="nav-link">Pricing</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+
+    <!-- CTA + theme + hamburger -->
+    <div class="flex items-center gap-3">
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle light/dark mode">🌙</button>
+      <a href="https://lnkd.in/dHrDuYc4" target="_blank" rel="noopener" class="btn-primary hidden md:inline-flex text-sm">🚀 Hire Me</a>
+      <button id="hamburger" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Menu">
+        <span class="block w-6 h-0.5 bg-brand-text transition-transform" id="hb1"></span>
+        <span class="block w-6 h-0.5 bg-brand-text transition-opacity" id="hb2"></span>
+        <span class="block w-6 h-0.5 bg-brand-text transition-transform" id="hb3"></span>
+      </button>
+    </div>
+  </div>
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="flex-col gap-4 pt-6 pb-4 px-4 md:hidden">
+    <a href="#about" class="nav-link block py-2">About</a>
+    <a href="#services" class="nav-link block py-2">Services</a>
+    <a href="#portfolio" class="nav-link block py-2">Portfolio</a>
+    <a href="#pricing" class="nav-link block py-2">Pricing</a>
+    <a href="#skills" class="nav-link block py-2">Skills</a>
+    <a href="#contact" class="nav-link block py-2">Contact</a>
+    <a href="https://lnkd.in/dHrDuYc4" target="_blank" rel="noopener" class="btn-primary w-full justify-center mt-2">🚀 Hire Me</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     HERO
+═══════════════════════════════════════ -->
+<section id="hero" class="relative min-h-screen flex items-center overflow-hidden pt-24">
+  <!-- Canvas bg -->
+  <canvas id="particles" class="absolute inset-0 w-full h-full"></canvas>
+
+  <!-- Ambient orbs -->
+  <div class="orb orb-1" style="width:500px;height:500px;background:var(--cyan);top:10%;left:10%;opacity:0.12;"></div>
+  <div class="orb orb-2" style="width:400px;height:400px;background:var(--violet);top:30%;right:5%;opacity:0.15;"></div>
+  <div class="orb orb-3" style="width:350px;height:350px;background:var(--pink);bottom:10%;left:35%;opacity:0.08;"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-12 w-full py-16">
+    <div class="flex items-center gap-12">
+      <!-- Left: main content -->
+      <div class="flex-1 max-w-2xl">
+        <!-- Available badge -->
+        <div class="inline-flex items-center gap-3 glass px-4 py-2.5 mb-8 reveal">
+          <span class="pulse-dot"></span>
+          <span style="font-size:0.82rem;color:var(--muted);font-weight:500;">Available for Projects</span>
+        </div>
+
+        <!-- H1 -->
+        <h1 class="font-heading font-extrabold leading-none mb-6 reveal reveal-d1" style="font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-0.03em;">
+          <span style="color:var(--text);display:block;">I Build AI Systems</span>
+          <span class="gradient-text" style="display:block;">That Think &amp; Self-Heal.</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="mb-8 reveal reveal-d2" style="font-size:clamp(1rem,2vw,1.2rem);color:var(--muted);max-width:520px;line-height:1.7;">
+          AI Automation Engineer specializing in n8n + Claude Code agentic systems, RAG architectures, and self-healing workflows that eliminate manual work at scale.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap gap-4 mb-12 reveal reveal-d3">
+          <a href="https://lnkd.in/dHrDuYc4" target="_blank" rel="noopener" class="btn-primary">🚀 Hire on Upwork</a>
+          <a href="#portfolio" class="btn-secondary">View My Work →</a>
+        </div>
+
+        <!-- Stats row -->
+        <div class="hero-stats flex gap-6 reveal reveal-d4">
+          <div class="stat-item text-center">
+            <div class="font-heading font-extrabold" style="font-size:1.8rem;color:var(--cyan);letter-spacing:-0.03em;"><span class="count-up" data-target="20" data-suffix="+">0</span></div>
+            <div style="font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.15em;">Systems Built</div>
+          </div>
+          <div class="stat-item text-center">
+            <div class="font-heading font-extrabold" style="font-size:1.8rem;color:var(--violet);letter-spacing:-0.03em;"><span class="count-up" data-target="80" data-suffix="%+">0</span></div>
+            <div style="font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.15em;">Work Eliminated</div>
+          </div>
+          <div class="stat-item text-center">
+            <div class="font-heading font-extrabold" style="font-size:1.8rem;color:var(--pink);letter-spacing:-0.03em;"><span class="count-up" data-target="2" data-suffix="+ Yrs">0</span></div>
+            <div style="font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.15em;">Experience</div>
+          </div>
+          <div class="stat-item text-center">
+            <div class="font-heading font-extrabold" style="font-size:1.8rem;color:var(--amber);letter-spacing:-0.03em;"><span style="color:var(--amber);">$35</span><span style="font-size:1rem;color:var(--muted);">/hr</span></div>
+            <div style="font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.15em;">Upwork Rate</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: profile photo + 2 mini cards -->
+      <div class="float-cards-container relative hidden lg:flex flex-col items-center gap-5" style="width:300px;flex-shrink:0;">
+        <!-- Profile photo -->
+        <div class="float-1 relative" style="width:240px;height:280px;">
+          <!-- Glow ring behind photo -->
+          <div style="position:absolute;inset:-12px;border-radius:50%;background:conic-gradient(var(--cyan),var(--violet),var(--pink),var(--cyan));filter:blur(18px);opacity:0.35;"></div>
+          <!-- Glass frame -->
+          <div style="position:absolute;inset:0;border-radius:24px;overflow:hidden;border:1px solid rgba(0,245,212,0.25);">
+  <img 
+    id="profile-photo" 
+    src="wasimph.jpeg" 
+    alt="Waseem Khan"
+    style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"
+  >
+  <div style="position:absolute;inset:0;background:linear-gradient(to bottom, transparent 60%, rgba(4,5,16,0.4) 100%);pointer-events:none;"></div>
+</div>
+          <!-- Name badge at bottom -->
+          <div class="glass" style="position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:8px 20px;border-color:rgba(0,245,212,0.2);">
+            <div class="font-heading font-bold" style="font-size:0.88rem;color:var(--text);text-align:center;">Waseem Khan</div>
+            <div style="font-size:0.7rem;color:var(--cyan);text-align:center;letter-spacing:0.05em;">AI Automation Engineer</div>
+          </div>
+        </div>
+
+        <!-- 2 mini stat cards below photo -->
+        <div class="flex gap-3 mt-8" style="width:100%;">
+          <div class="glass-card p-4 flex-1 text-center">
+            <div class="font-heading font-extrabold" style="font-size:1.4rem;color:var(--cyan);">20+</div>
+            <div style="font-size:0.68rem;color:var(--muted);letter-spacing:0.08em;">Systems</div>
+          </div>
+          <div class="glass-card violet-hover p-4 flex-1 text-center">
+            <div class="font-heading font-extrabold" style="font-size:1.4rem;color:var(--violet);">$35<span style="font-size:0.8rem;">/hr</span></div>
+            <div style="font-size:0.68rem;color:var(--muted);letter-spacing:0.08em;">Upwork</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom fade -->
+  <div class="absolute bottom-0 left-0 right-0 h-32" style="background:linear-gradient(to bottom, transparent, var(--bg));pointer-events:none;"></div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     TRUST STRIP
+═══════════════════════════════════════ -->
+<div class="relative py-8 overflow-hidden" style="border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);">
+  <div class="absolute inset-y-0 left-0 w-24 z-10" style="background:linear-gradient(to right, var(--bg), transparent);pointer-events:none;"></div>
+  <div class="absolute inset-y-0 right-0 w-24 z-10" style="background:linear-gradient(to left, var(--bg), transparent);pointer-events:none;"></div>
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="trust-pill">⚡ n8n</span>
+      <span class="trust-pill">🤖 Claude Code</span>
+      <span class="trust-pill">🔗 LangChain</span>
+      <span class="trust-pill">🧠 OpenAI GPT-4o</span>
+      <span class="trust-pill">📌 Pinecone</span>
+      <span class="trust-pill">🔥 Firecrawl</span>
+      <span class="trust-pill">✨ Gemini 2.0</span>
+      <span class="trust-pill">⚡ Groq LLaMA</span>
+      <span class="trust-pill">🚀 Trigger.dev</span>
+      <span class="trust-pill">💬 WhatsApp API</span>
+      <span class="trust-pill">📧 Gmail API</span>
+      <span class="trust-pill">⚡ n8n</span>
+      <span class="trust-pill">🤖 Claude Code</span>
+      <span class="trust-pill">🔗 LangChain</span>
+      <span class="trust-pill">🧠 OpenAI GPT-4o</span>
+      <span class="trust-pill">📌 Pinecone</span>
+      <span class="trust-pill">🔥 Firecrawl</span>
+      <span class="trust-pill">✨ Gemini 2.0</span>
+      <span class="trust-pill">⚡ Groq LLaMA</span>
+      <span class="trust-pill">🚀 Trigger.dev</span>
+      <span class="trust-pill">💬 WhatsApp API</span>
+      <span class="trust-pill">📧 Gmail API</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     ABOUT
+═══════════════════════════════════════ -->
+<section id="about" class="relative py-32 px-6 lg:px-12">
+  <div class="section-glow" style="background:var(--violet);top:-200px;left:-100px;opacity:0.04;"></div>
+  <div class="max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-5 gap-16 items-center">
+      <!-- Left: text -->
+      <div class="lg:col-span-3">
+        <div class="section-label mb-4 reveal">About Me</div>
+        <h2 class="section-title mb-8 reveal reveal-d1">The Engineer Behind<br><span class="gradient-text">The Intelligent Systems</span></h2>
+
+        <div class="space-y-5 reveal reveal-d2" style="color:var(--muted);font-size:1.05rem;">
+          <p>I am an <strong style="color:var(--text);">AI Automation Specialist</strong> with hands-on experience building production-grade intelligent workflows using n8n and Claude Code. I specialize in multi-agent orchestration, RAG architectures, self-healing systems, and agentic email/lead pipelines.</p>
+          <p>Most automation freelancers build simple if-this-then-that workflows. <strong style="color:var(--text);">I build systems that make decisions.</strong> My stack combines n8n (visual orchestration) + Claude Code (agentic intelligence) + LangChain (memory &amp; RAG) — a combination very few freelancers offer together.</p>
+          <p>Every system I build includes: error handling &amp; retry logic, documented handoff &amp; CLAUDE.md specs, and production-tested delivery.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-4 mt-8 reveal reveal-d3">
+          <div class="glass px-5 py-3 flex items-center gap-3">
+            <span style="color:var(--cyan);">🔒</span>
+            <span style="font-size:0.85rem;font-weight:500;">Rising Talent — Upwork</span>
+          </div>
+          <div class="glass px-5 py-3 flex items-center gap-3">
+            <span>📍</span>
+            <span style="font-size:0.85rem;color:var(--muted);">Islamabad area, Pakistan</span>
+          </div>
+          <div class="glass px-5 py-3 flex items-center gap-3">
+            <span style="color:#22C55E;">●</span>
+            <span style="font-size:0.85rem;color:var(--muted);">Responds in &lt;2 hours</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: stat cards -->
+      <div class="lg:col-span-2 grid grid-cols-2 gap-4 reveal reveal-d2">
+        <div class="glass-card p-6 text-center">
+          <div class="font-heading font-extrabold mb-1" style="font-size:2.4rem;color:var(--cyan);">20+</div>
+          <div style="font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.12em;">Production<br>Systems Built</div>
+        </div>
+        <div class="glass-card violet-hover p-6 text-center">
+          <div class="font-heading font-extrabold mb-1" style="font-size:2.4rem;color:var(--violet);">80%+</div>
+          <div style="font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.12em;">Manual Work<br>Eliminated</div>
+        </div>
+        <div class="glass-card amber-hover p-6 text-center">
+          <div class="font-heading font-extrabold mb-1" style="font-size:2.4rem;color:var(--amber);">80hrs</div>
+          <div style="font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.12em;">Saved Per<br>Client / Month</div>
+        </div>
+        <div class="glass-card pink-hover p-6 text-center">
+          <div class="font-heading font-extrabold mb-1" style="font-size:2.4rem;color:var(--pink);">$35</div>
+          <div style="font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.12em;">Upwork Rate<br>Per Hour</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SERVICES
+═══════════════════════════════════════ -->
+<section id="services" class="relative py-32 px-6 lg:px-12">
+  <div class="section-glow" style="background:var(--cyan);top:-100px;right:-100px;opacity:0.04;"></div>
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <div class="section-label mb-4 reveal">What I Build</div>
+      <h2 class="section-title reveal reveal-d1">Services &amp; <span class="gradient-text">Specializations</span></h2>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <div class="glass-card card-cyan p-8 reveal">
+        <div style="font-size:2.5rem;margin-bottom:16px;display:inline-block;transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1);" class="service-icon">🤖</div>
+        <h3 class="font-heading font-bold mb-3" style="font-size:1.15rem;color:var(--text);">Multi-Agent Systems</h3>
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.7;margin-bottom:16px;">Master agents that route tasks to specialized sub-agents based on context. Built with n8n + Claude Code orchestration.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="tag tag-cyan">n8n</span>
+          <span class="tag tag-violet">Claude Code</span>
+          <span class="tag">LangChain</span>
+          <span class="tag">Routing Logic</span>
+        </div>
+      </div>
+
+      <div class="glass-card violet-hover card-violet p-8 reveal reveal-d1">
+        <div style="font-size:2.5rem;margin-bottom:16px;display:inline-block;" class="service-icon">📚</div>
+        <h3 class="font-heading font-bold mb-3" style="font-size:1.15rem;color:var(--text);">RAG-Based AI Support</h3>
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.7;margin-bottom:16px;">Knowledge-grounded chatbots that resolve support tickets without human intervention. Trained on your company's data via Pinecone vector database.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="tag tag-violet">Pinecone</span>
+          <span class="tag">RAG</span>
+          <span class="tag">OpenAI</span>
+          <span class="tag tag-cyan">LangChain</span>
+        </div>
+      </div>
+
+      <div class="glass-card pink-hover card-pink p-8 reveal reveal-d2">
+        <div style="font-size:2.5rem;margin-bottom:16px;display:inline-block;" class="service-icon">🔧</div>
+        <h3 class="font-heading font-bold mb-3" style="font-size:1.15rem;color:var(--text);">Self-Healing Workflows</h3>
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.7;margin-bottom:16px;">4-component n8n architecture (Observer → Thinker → Surgeon → Validator) that auto-detects and recovers from any failure. Zero-downtime production systems.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="tag tag-pink">n8n</span>
+          <span class="tag">Error Handling</span>
+          <span class="tag">24/7</span>
+          <span class="tag">Auto-Recovery</span>
+        </div>
+      </div>
+
+      <div class="glass-card amber-hover card-amber p-8 reveal reveal-d1">
+        <div style="font-size:2.5rem;margin-bottom:16px;display:inline-block;" class="service-icon">📧</div>
+        <h3 class="font-heading font-bold mb-3" style="font-size:1.15rem;color:var(--text);">Agentic Email Triage</h3>
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.7;margin-bottom:16px;">AI systems that read, classify emails into 7 categories, draft responses, and route autonomously — with human-in-the-loop WhatsApp/Slack approval gates.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="tag tag-amber">Gmail API</span>
+          <span class="tag">GPT-4o-mini</span>
+          <span class="tag">Slack</span>
+          <span class="tag">WhatsApp</span>
+        </div>
+      </div>
+
+      <div class="glass-card emerald-hover card-emerald p-8 reveal reveal-d2">
+        <div style="font-size:2.5rem;margin-bottom:16px;display:inline-block;" class="service-icon">🎯</div>
+        <h3 class="font-heading font-bold mb-3" style="font-size:1.15rem;color:var(--text);">AI Lead Qualification</h3>
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.7;margin-bottom:16px;">Automated pipelines that score, enrich, and qualify leads 24/7. Agentic scraping loops visit homepage + /about + /services until confident decision is made.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="tag tag-emerald">Firecrawl</span>
+          <span class="tag">Claude Haiku</span>
+          <span class="tag tag-cyan">LangChain</span>
+          <span class="tag">Google Sheets</span>
+        </div>
+      </div>
+
+      <div class="glass-card p-8 reveal reveal-d3" style="border-color:rgba(0,245,212,0.2);">
+        <div style="font-size:2.5rem;margin-bottom:16px;display:inline-block;" class="service-icon">📱</div>
+        <h3 class="font-heading font-bold mb-3" style="font-size:1.15rem;color:var(--text);">Omnichannel AI Support <span style="font-size:0.7rem;background:linear-gradient(135deg,var(--cyan),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">ARIA v3.0</span></h3>
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.7;margin-bottom:16px;">WhatsApp + Telegram + Gmail + Web — unified through single orchestration layer. 80% auto-resolution, &lt;30sec response, saves up to $144,000/year.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="tag tag-cyan">WhatsApp</span>
+          <span class="tag">Telegram</span>
+          <span class="tag">Gmail</span>
+          <span class="tag tag-violet">ARIA v3.0</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     PORTFOLIO
+═══════════════════════════════════════ -->
+<section id="portfolio" class="relative py-32 px-6 lg:px-12">
+  <div class="section-glow" style="background:var(--pink);top:-100px;left:50%;opacity:0.04;"></div>
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <div class="section-label mb-4 reveal">Real Work</div>
+      <h2 class="section-title reveal reveal-d1">Production <span class="gradient-text">Case Studies</span></h2>
+      <p class="mt-4 reveal reveal-d2" style="color:var(--muted);max-width:500px;margin-left:auto;margin-right:auto;">Every project below is a live, production-tested system — not a demo.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolio-grid">
+
+      <div class="glass-card portfolio-card p-7 reveal cursor-pointer"
+        data-title="ARIA v3.0 — Omnichannel AI Agent"
+        data-type="Enterprise Customer Support"
+        data-desc="Multi-channel agentic support handling WhatsApp, Telegram & Gmail. 80% auto-resolution rate, under 30 seconds response time. Saves up to $144,000/year in operational costs."
+        data-features="Injection detection · 15+ KPIs · Full audit logs · Concurrency control · Retry logic"
+        data-stack="n8n · LangChain · WhatsApp API · Telegram Bot · Gmail"
+        data-result="Deployed in 8 Business Days · 80% auto-resolution · <30s response">
+        <div class="flex items-start justify-between mb-4">
+          <span class="tag tag-cyan">Enterprise</span>
+          <span style="font-size:1.8rem;">📱</span>
+        </div>
+        <h3 class="font-heading font-bold mb-2" style="font-size:1.05rem;color:var(--text);">ARIA v3.0 — Omnichannel AI</h3>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:16px;">WhatsApp + Telegram + Gmail unified agent. 80% auto-resolution, &lt;30s response time.</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="tag">n8n</span><span class="tag">LangChain</span><span class="tag tag-cyan">WhatsApp</span>
+        </div>
+        <div class="mt-auto pt-4" style="border-top:1px solid rgba(255,255,255,0.06);">
+          <div class="font-heading font-bold" style="font-size:1.4rem;color:var(--cyan);">$144K/yr</div>
+          <div style="font-size:0.72rem;color:var(--muted);">Operational cost savings</div>
+        </div>
+        <div class="portfolio-overlay">
+          <span class="tag tag-cyan mb-3 inline-block">Enterprise Customer Support</span>
+          <h3 class="font-heading font-bold mb-2" style="color:var(--text);">ARIA v3.0</h3>
+          <p style="font-size:0.8rem;color:var(--muted);margin-bottom:12px;">Injection detection · 15+ KPIs · Concurrency control</p>
+          <p style="font-size:0.78rem;color:var(--cyan);">Click for full details →</p>
+        </div>
+      </div>
+
+      <div class="glass-card portfolio-card violet-hover p-7 reveal reveal-d1 cursor-pointer"
+        data-title="AI Email Triage System"
+        data-type="Enterprise Email Automation"
+        data-desc="GPT-4o-mini classifies emails into 7 categories in under 30 seconds. 80hrs/month manual work eliminated. RAG-powered reply drafts via Slack approval. Daily 7AM dark-mode HTML executive report."
+        data-features="7 Categories: Managerial/High Priority · Customer Support · Sales & Leads · Billing · HR · General · Spam"
+        data-stack="Gmail · GPT-4o-mini · Pinecone · Slack · Google Sheets"
+        data-result="100% email visibility restored · <30sec classification · 80hrs/month saved">
+        <div class="flex items-start justify-between mb-4">
+          <span class="tag tag-violet">Email Automation</span>
+          <span style="font-size:1.8rem;">📧</span>
+        </div>
+        <h3 class="font-heading font-bold mb-2" style="font-size:1.05rem;color:var(--text);">AI Email Triage System</h3>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:16px;">7-category classification, RAG reply drafts, Slack approval gates, executive reports.</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="tag">GPT-4o-mini</span><span class="tag tag-violet">Pinecone</span><span class="tag">Slack</span>
+        </div>
+        <div class="mt-auto pt-4" style="border-top:1px solid rgba(255,255,255,0.06);">
+          <div class="font-heading font-bold" style="font-size:1.4rem;color:var(--violet);">80 hrs</div>
+          <div style="font-size:0.72rem;color:var(--muted);">Saved per month</div>
+        </div>
+        <div class="portfolio-overlay">
+          <span class="tag tag-violet mb-3 inline-block">Email Automation</span>
+          <h3 class="font-heading font-bold mb-2" style="color:var(--text);">AI Email Triage</h3>
+          <p style="font-size:0.8rem;color:var(--muted);margin-bottom:12px;">7 categories · Daily HTML reports · Slack approval</p>
+          <p style="font-size:0.78rem;color:var(--cyan);">Click for full details →</p>
+        </div>
+      </div>
+
+      <div class="glass-card portfolio-card pink-hover p-7 reveal reveal-d2 cursor-pointer"
+        data-title="Self-Healing n8n Platform"
+        data-type="Infrastructure Automation"
+        data-desc="4-component architecture across 10 workflow files, 105 nodes. OBSERVER monitors → THINKER plans fix → SURGEON repairs → VALIDATOR confirms. Zero-downtime production system."
+        data-features="105 nodes · 10 workflow files · Auto-recovery · Zero-downtime · Self-hosted"
+        data-stack="n8n v2.7.5 · 105 nodes · 10 workflow files · Local deployment"
+        data-result="Zero-downtime · Fully automated recovery · Production-grade">
+        <div class="flex items-start justify-between mb-4">
+          <span class="tag tag-pink">Infrastructure</span>
+          <span style="font-size:1.8rem;">🔧</span>
+        </div>
+        <h3 class="font-heading font-bold mb-2" style="font-size:1.05rem;color:var(--text);">Self-Healing n8n Platform</h3>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:16px;">4-layer architecture with 105 nodes. Auto-detects, diagnoses and repairs itself with zero downtime.</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="tag tag-pink">n8n</span><span class="tag">105 nodes</span><span class="tag">Auto-recovery</span>
+        </div>
+        <div class="mt-auto pt-4" style="border-top:1px solid rgba(255,255,255,0.06);">
+          <div class="font-heading font-bold" style="font-size:1.4rem;color:var(--pink);">0</div>
+          <div style="font-size:0.72rem;color:var(--muted);">Downtime incidents</div>
+        </div>
+        <div class="portfolio-overlay">
+          <span class="tag tag-pink mb-3 inline-block">Infrastructure</span>
+          <h3 class="font-heading font-bold mb-2" style="color:var(--text);">Self-Healing Platform</h3>
+          <p style="font-size:0.8rem;color:var(--muted);margin-bottom:12px;">Observer→Thinker→Surgeon→Validator</p>
+          <p style="font-size:0.78rem;color:var(--cyan);">Click for full details →</p>
+        </div>
+      </div>
+
+      <div class="glass-card portfolio-card amber-hover p-7 reveal cursor-pointer"
+        data-title="Agentic Lead Qualification — 4K Projects"
+        data-type="AI Lead Generation"
+        data-desc="Claude Haiku agent autonomously decides which pages to scrape. If homepage is sparse, navigates to /about or /services. Loops until confident decision. Writes Qualified: Yes/No + reason to Google Sheets."
+        data-features="Autonomous page navigation · Multi-page scraping · Confidence-based decisions · Google Sheets output"
+        data-stack="Claude Haiku · LangChain · n8n · Firecrawl · Batch Controller · Rate Limit loops"
+        data-result="90% reduction in manual labor · Thousands saved in research costs · 100% accuracy in documentation">
+        <div class="flex items-start justify-between mb-4">
+          <span class="tag tag-amber">Lead Gen</span>
+          <span style="font-size:1.8rem;">🎯</span>
+        </div>
+        <h3 class="font-heading font-bold mb-2" style="font-size:1.05rem;color:var(--text);">Agentic Lead Qualification</h3>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:16px;">Claude Haiku autonomously scrapes, navigates, and qualifies leads for 3D viz studio 4K Projects.</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="tag tag-amber">Claude Haiku</span><span class="tag tag-cyan">Firecrawl</span><span class="tag">n8n</span>
+        </div>
+        <div class="mt-auto pt-4" style="border-top:1px solid rgba(255,255,255,0.06);">
+          <div class="font-heading font-bold" style="font-size:1.4rem;color:var(--amber);">90%</div>
+          <div style="font-size:0.72rem;color:var(--muted);">Reduction in manual labor</div>
+        </div>
+        <div class="portfolio-overlay">
+          <span class="tag tag-amber mb-3 inline-block">Lead Generation</span>
+          <h3 class="font-heading font-bold mb-2" style="color:var(--text);">Lead Qualification</h3>
+          <p style="font-size:0.8rem;color:var(--muted);margin-bottom:12px;">Multi-page scraping · Confidence loops · Sheets output</p>
+          <p style="font-size:0.78rem;color:var(--cyan);">Click for full details →</p>
+        </div>
+      </div>
+
+      <div class="glass-card portfolio-card emerald-hover p-7 reveal reveal-d1 cursor-pointer"
+        data-title="Cold Email Outreach System"
+        data-type="B2B Lead Generation"
+        data-desc="Scrapes any business website, extracts contact email, reads company knowledge base via Pinecone RAG, writes personalized 150-word HTML cold email, sends after human review. Zero generic templates."
+        data-features="3-pipeline architecture · 35 nodes · RAG-powered personalization · Human review gate"
+        data-stack="n8n (3-pipeline, 35 nodes) · Gemini 2.0 Flash · Pinecone · Firecrawl · Gmail API"
+        data-result="5-day delivery · Zero generic emails · Available on Upwork from $50">
+        <div class="flex items-start justify-between mb-4">
+          <span class="tag tag-emerald">B2B Outreach</span>
+          <span style="font-size:1.8rem;">✉️</span>
+        </div>
+        <h3 class="font-heading font-bold mb-2" style="font-size:1.05rem;color:var(--text);">Cold Email Outreach System</h3>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:16px;">Scrapes leads, RAG-personalizes emails with Gemini 2.0, sends after approval. 35-node pipeline.</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="tag tag-emerald">Gemini 2.0</span><span class="tag tag-violet">Pinecone</span><span class="tag">Firecrawl</span>
+        </div>
+        <div class="mt-auto pt-4" style="border-top:1px solid rgba(255,255,255,0.06);">
+          <div class="font-heading font-bold" style="font-size:1.4rem;color:var(--emerald);">From $50</div>
+          <div style="font-size:0.72rem;color:var(--muted);">Available on Upwork</div>
+        </div>
+        <div class="portfolio-overlay">
+          <span class="tag tag-emerald mb-3 inline-block">B2B Lead Generation</span>
+          <h3 class="font-heading font-bold mb-2" style="color:var(--text);">Cold Email System</h3>
+          <p style="font-size:0.8rem;color:var(--muted);margin-bottom:12px;">RAG-powered · Personalized · Human approval gate</p>
+          <p style="font-size:0.78rem;color:var(--cyan);">Click for full details →</p>
+        </div>
+      </div>
+
+      <div class="glass-card portfolio-card p-7 reveal reveal-d2 cursor-pointer"
+        data-title="AI Email Inbox Manager"
+        data-type="Personal Productivity Automation"
+        data-desc="Filters spam, sends auto-acknowledgement, classifies HIGH/MEDIUM/LOW priority via Groq AI, drafts full professional reply, sends WhatsApp notification with Approve/Reject button. Under 10 seconds per email."
+        data-features="Spam filter · Priority classification · AI reply drafts · WhatsApp Approve/Reject · <10 sec per email"
+        data-stack="Gmail · Groq AI · WhatsApp · n8n"
+        data-result="50 min/day saved on triage · 35 min/day saved on writing · Available $100–$350 on Upwork">
+        <div class="flex items-start justify-between mb-4">
+          <span class="tag">Productivity</span>
+          <span style="font-size:1.8rem;">⚡</span>
+        </div>
+        <h3 class="font-heading font-bold mb-2" style="font-size:1.05rem;color:var(--text);">AI Email Inbox Manager</h3>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:16px;">Groq AI classifies priority, drafts replies, sends WhatsApp approve/reject. Under 10 seconds per email.</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="tag">Groq AI</span><span class="tag">WhatsApp</span><span class="tag tag-cyan">Gmail</span>
+        </div>
+        <div class="mt-auto pt-4" style="border-top:1px solid rgba(255,255,255,0.06);">
+          <div class="font-heading font-bold" style="font-size:1.4rem;color:var(--text);">85 min</div>
+          <div style="font-size:0.72rem;color:var(--muted);">Saved per day</div>
+        </div>
+        <div class="portfolio-overlay">
+          <span class="tag mb-3 inline-block">Productivity</span>
+          <h3 class="font-heading font-bold mb-2" style="color:var(--text);">Email Inbox Manager</h3>
+          <p style="font-size:0.8rem;color:var(--muted);margin-bottom:12px;">Priority AI · WhatsApp gates · Reply drafts</p>
+          <p style="font-size:0.78rem;color:var(--cyan);">Click for full details →</p>
+        </div>
+      </div>
+
+      <div class="glass-card portfolio-card violet-hover p-7 reveal cursor-pointer"
+        data-title="Voice AI Calendar Agent — Pearly Whites Dental"
+        data-type="Voice AI Automation"
+        data-desc="AI voice agent interacts naturally, checks calendar availability, confirms appointments, sends reminders. 100% reduction in manual scheduling for dental office."
+        data-features="Natural voice interaction · Real-time calendar check · Auto-confirmation · Reminder sequences"
+        data-stack="Voice AI · OpenAI · Google Calendar API · WhatsApp · n8n"
+        data-result="100% reduction in manual scheduling · Automated confirmations & reminders">
+        <div class="flex items-start justify-between mb-4">
+          <span class="tag tag-violet">Voice AI</span>
+          <span style="font-size:1.8rem;">🦷</span>
+        </div>
+        <h3 class="font-heading font-bold mb-2" style="font-size:1.05rem;color:var(--text);">Voice AI Calendar Agent</h3>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:16px;">AI voice agent books dental appointments, checks availability, sends confirmations. Zero manual scheduling.</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="tag tag-violet">Voice AI</span><span class="tag">Google Calendar</span><span class="tag">OpenAI</span>
+        </div>
+        <div class="mt-auto pt-4" style="border-top:1px solid rgba(255,255,255,0.06);">
+          <div class="font-heading font-bold" style="font-size:1.4rem;color:var(--violet);">100%</div>
+          <div style="font-size:0.72rem;color:var(--muted);">Scheduling automated</div>
+        </div>
+        <div class="portfolio-overlay">
+          <span class="tag tag-violet mb-3 inline-block">Voice AI</span>
+          <h3 class="font-heading font-bold mb-2" style="color:var(--text);">Voice Calendar Agent</h3>
+          <p style="font-size:0.8rem;color:var(--muted);margin-bottom:12px;">Pearly Whites Dental · Auto-booking · Reminders</p>
+          <p style="font-size:0.78rem;color:var(--cyan);">Click for full details →</p>
+        </div>
+      </div>
+
+      <div class="glass-card portfolio-card emerald-hover p-7 reveal reveal-d1 cursor-pointer"
+        data-title="AI Lead Generation & Email Enrichment"
+        data-type="Lead Gen Pipeline"
+        data-desc="Full email enrichment pipeline with Reoon API verification. Automated outreach sequences. Production-grade with full error handling and documentation."
+        data-features="Reoon API email verification · Automated outreach sequences · Full error handling · Production documentation"
+        data-stack="n8n · Reoon API · OpenAI · Gmail · Google Sheets"
+        data-result="Production-grade delivery · Verified emails only · Full documentation included">
+        <div class="flex items-start justify-between mb-4">
+          <span class="tag tag-emerald">Lead Gen</span>
+          <span style="font-size:1.8rem;">📊</span>
+        </div>
+        <h3 class="font-heading font-bold mb-2" style="font-size:1.05rem;color:var(--text);">Lead Gen &amp; Email Enrichment</h3>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:16px;">Full pipeline with Reoon API verification, automated outreach sequences, and production error handling.</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="tag tag-emerald">Reoon API</span><span class="tag">OpenAI</span><span class="tag">Google Sheets</span>
+        </div>
+        <div class="mt-auto pt-4" style="border-top:1px solid rgba(255,255,255,0.06);">
+          <div class="font-heading font-bold" style="font-size:1.4rem;color:var(--emerald);">100%</div>
+          <div style="font-size:0.72rem;color:var(--muted);">Email verification rate</div>
+        </div>
+        <div class="portfolio-overlay">
+          <span class="tag tag-emerald mb-3 inline-block">Lead Pipeline</span>
+          <h3 class="font-heading font-bold mb-2" style="color:var(--text);">Email Enrichment</h3>
+          <p style="font-size:0.8rem;color:var(--muted);margin-bottom:12px;">Reoon verify · Outreach sequences · Full docs</p>
+          <p style="font-size:0.78rem;color:var(--cyan);">Click for full details →</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Portfolio Modal -->
+<div id="modal-backdrop">
+  <div id="modal-box">
+    <div class="flex items-start justify-between mb-6">
+      <div>
+        <span id="modal-type" class="tag tag-cyan mb-3 inline-block"></span>
+        <h3 id="modal-title" class="font-heading font-bold" style="font-size:1.5rem;color:var(--text);"></h3>
+      </div>
+      <button id="modal-close" class="btn-secondary" style="padding:8px 16px;font-size:0.8rem;flex-shrink:0;margin-left:16px;">✕ Close</button>
+    </div>
+    <p id="modal-desc" style="color:var(--muted);line-height:1.7;margin-bottom:20px;"></p>
+    <div class="glass p-4 mb-4">
+      <div class="section-label mb-2" style="font-size:0.65rem;">Features</div>
+      <p id="modal-features" style="font-size:0.85rem;color:var(--muted);"></p>
+    </div>
+    <div class="glass p-4 mb-4">
+      <div class="section-label mb-2" style="font-size:0.65rem;">Tech Stack</div>
+      <p id="modal-stack" style="font-size:0.85rem;color:var(--cyan);"></p>
+    </div>
+    <div class="glass p-4">
+      <div class="section-label mb-2" style="font-size:0.65rem;">Results</div>
+      <p id="modal-result" style="font-size:0.85rem;color:var(--emerald);"></p>
+    </div>
+    <div class="mt-6 flex gap-4">
+      <a href="https://lnkd.in/dHrDuYc4" target="_blank" rel="noopener" class="btn-primary text-sm">🚀 Hire Me for Similar Work</a>
+      <a href="https://wa.me/923359984039" target="_blank" rel="noopener" class="btn-whatsapp text-sm">💬 Discuss Project</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PRICING
+═══════════════════════════════════════ -->
+<section id="pricing" class="relative py-32 px-6 lg:px-12">
+  <div class="section-glow" style="background:var(--violet);bottom:-100px;right:-100px;opacity:0.05;"></div>
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-16">
+      <div class="section-label mb-4 reveal">Upwork Catalog</div>
+      <h2 class="section-title reveal reveal-d1">Ready-to-Deploy <span class="gradient-text">Packages</span></h2>
+      <p class="mt-4 reveal reveal-d2" style="color:var(--muted);">Production-grade systems, delivered fast.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <div class="glass-card p-8 reveal flex flex-col">
+        <div class="tag tag-cyan mb-4 self-start">Starter</div>
+        <h3 class="font-heading font-bold mb-2" style="font-size:1.1rem;color:var(--text);">Cold Email Outreach System</h3>
+        <p style="font-size:0.85rem;color:var(--muted);flex:1;margin-bottom:24px;">Scrape leads, extract emails, write personalized RAG-powered HTML emails, send with human approval gate.</p>
+        <div class="mb-4">
+          <div class="font-heading font-extrabold" style="font-size:2rem;color:var(--cyan);">From $50</div>
+          <div style="font-size:0.78rem;color:var(--muted);">3-day delivery</div>
+        </div>
+        <a href="https://lnkd.in/dHrDuYc4" target="_blank" rel="noopener" class="btn-secondary w-full justify-center">View on Upwork</a>
+      </div>
+
+      <div class="glass-card pricing-featured p-8 reveal reveal-d1 flex flex-col relative">
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+          <span style="background:linear-gradient(135deg,var(--cyan),var(--violet));color:#040510;font-family:'Syne',sans-serif;font-weight:700;font-size:0.72rem;padding:4px 14px;border-radius:100px;">MOST POPULAR</span>
+        </div>
+        <div class="tag tag-violet mb-4 self-start">Best Value</div>
+        <h3 class="font-heading font-bold mb-2" style="font-size:1.1rem;color:var(--text);">AI Email Inbox Manager</h3>
+        <p style="font-size:0.85rem;color:var(--muted);flex:1;margin-bottom:24px;">Spam filter, priority classification, AI reply drafts, WhatsApp approve/reject. 85 min/day saved.</p>
+        <div class="mb-4">
+          <div class="font-heading font-extrabold" style="font-size:2rem;color:var(--violet);">From $100</div>
+          <div style="font-size:0.78rem;color:var(--muted);">3-day delivery</div>
+        </div>
+        <a href="https://lnkd.in/dHrDuYc4" target="_blank" rel="noopener" class="btn-primary w-full justify-center">View on Upwork</a>
+      </div>
+
+      <div class="glass-card p-8 reveal reveal-d2 flex flex-col">
+        <div class="tag tag-pink mb-4 self-start">Bulk</div>
+        <h3 class="font-heading font-bold mb-2" style="font-size:1.1rem;color:var(--text);">AI Bulk Email Automation</h3>
+        <p style="font-size:0.85rem;color:var(--muted);flex:1;margin-bottom:24px;">One form submission sends beautiful HTML emails to your entire customer list. Batch processing with rate-limit protection.</p>
+        <div class="mb-4">
+          <div class="font-heading font-extrabold" style="font-size:2rem;color:var(--pink);">From $75</div>
+          <div style="font-size:0.78rem;color:var(--muted);">3-day delivery</div>
+        </div>
+        <a href="https://lnkd.in/dHrDuYc4" target="_blank" rel="noopener" class="btn-secondary w-full justify-center">View on Upwork</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SKILLS
+═══════════════════════════════════════ -->
+<section id="skills" class="relative py-32 px-6 lg:px-12">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <div class="section-label mb-4 reveal">Expertise</div>
+      <h2 class="section-title reveal reveal-d1">Tech Stack &amp; <span class="gradient-text">Proficiency</span></h2>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-16">
+      <!-- Skill bars -->
+      <div class="space-y-7 reveal">
+        <div>
+          <div class="flex justify-between mb-2">
+            <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;color:var(--text);">n8n Workflow Architecture</span>
+            <span style="font-size:0.82rem;color:var(--cyan);">95%</span>
+          </div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="95"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-2">
+            <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;color:var(--text);">API Integration &amp; Webhooks</span>
+            <span style="font-size:0.82rem;color:var(--cyan);">93%</span>
+          </div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="93"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-2">
+            <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;color:var(--text);">OpenAI / GPT-4o Integration</span>
+            <span style="font-size:0.82rem;color:var(--cyan);">92%</span>
+          </div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="92"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-2">
+            <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;color:var(--text);">Claude Code + Agentic AI</span>
+            <span style="font-size:0.82rem;color:var(--violet);">90%</span>
+          </div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90" style="background:linear-gradient(90deg,var(--violet),var(--pink));"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-2">
+            <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;color:var(--text);">Error Handling &amp; Self-Healing</span>
+            <span style="font-size:0.82rem;color:var(--violet);">90%</span>
+          </div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90" style="background:linear-gradient(90deg,var(--violet),var(--pink));"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-2">
+            <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;color:var(--text);">LangChain + RAG Systems</span>
+            <span style="font-size:0.82rem;color:var(--pink);">88%</span>
+          </div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="88" style="background:linear-gradient(90deg,var(--pink),var(--violet));"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-2">
+            <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;color:var(--text);">Multi-Agent System Design</span>
+            <span style="font-size:0.82rem;color:var(--pink);">87%</span>
+          </div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="87" style="background:linear-gradient(90deg,var(--pink),var(--violet));"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-2">
+            <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;color:var(--text);">System Documentation</span>
+            <span style="font-size:0.82rem;color:var(--pink);">87%</span>
+          </div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="87" style="background:linear-gradient(90deg,var(--pink),var(--violet));"></div></div>
+        </div>
+      </div>
+
+      <!-- Tag cloud by category -->
+      <div class="space-y-7 reveal reveal-d2">
+        <div>
+          <div class="section-label mb-3" style="font-size:0.65rem;">Orchestration</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag tag-cyan">n8n</span>
+            <span class="tag tag-cyan">Make.com</span>
+            <span class="tag tag-cyan">Zapier</span>
+            <span class="tag tag-cyan">Trigger.dev</span>
+          </div>
+        </div>
+        <div>
+          <div class="section-label mb-3" style="font-size:0.65rem;color:var(--violet);">AI Agents &amp; Models</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag tag-violet">Claude Code</span>
+            <span class="tag tag-violet">LangChain</span>
+            <span class="tag tag-violet">GPT-4o</span>
+            <span class="tag tag-violet">GPT-4o-mini</span>
+            <span class="tag tag-violet">Claude Haiku</span>
+            <span class="tag tag-violet">Gemini 2.0</span>
+            <span class="tag tag-violet">Groq LLaMA</span>
+            <span class="tag tag-violet">Whisper</span>
+          </div>
+        </div>
+        <div>
+          <div class="section-label mb-3" style="font-size:0.65rem;color:var(--pink);">Memory &amp; RAG</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag tag-pink">Pinecone</span>
+            <span class="tag tag-pink">RAG Architecture</span>
+            <span class="tag tag-pink">Vector Databases</span>
+          </div>
+        </div>
+        <div>
+          <div class="section-label mb-3" style="font-size:0.65rem;color:var(--amber);">Integrations</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag tag-amber">Gmail API</span>
+            <span class="tag tag-amber">WhatsApp</span>
+            <span class="tag tag-amber">Telegram</span>
+            <span class="tag tag-amber">Slack</span>
+            <span class="tag tag-amber">Google Sheets</span>
+            <span class="tag tag-amber">Airtable</span>
+            <span class="tag tag-amber">Shopify</span>
+            <span class="tag tag-amber">Firecrawl</span>
+          </div>
+        </div>
+        <div>
+          <div class="section-label mb-3" style="font-size:0.65rem;color:var(--emerald);">Infrastructure</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag tag-emerald">GitHub</span>
+            <span class="tag tag-emerald">Docker</span>
+            <span class="tag tag-emerald">Self-hosted n8n</span>
+            <span class="tag tag-emerald">REST APIs</span>
+            <span class="tag tag-emerald">Webhooks</span>
+            <span class="tag tag-emerald">JavaScript</span>
+            <span class="tag tag-emerald">Python</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     CERTIFICATIONS
+═══════════════════════════════════════ -->
+<section id="certifications" class="relative py-24 px-6 lg:px-12">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-12">
+      <div class="section-label mb-4 reveal">Verified</div>
+      <h2 class="section-title reveal reveal-d1"><span class="gradient-text">Certifications</span></h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <div class="glass-card cert-card cert-cyan p-7 reveal">
+        <div style="font-size:2.2rem;margin-bottom:12px;">🤖</div>
+        <h3 class="font-heading font-bold mb-1" style="font-size:1rem;color:var(--text);">Claude 101</h3>
+        <div style="font-size:0.82rem;color:var(--cyan);font-weight:500;margin-bottom:4px;">Anthropic</div>
+        <div style="font-size:0.78rem;color:var(--muted);">Issued: March 2026</div>
+      </div>
+
+      <div class="glass-card cert-card cert-violet p-7 reveal reveal-d1">
+        <div style="font-size:2.2rem;margin-bottom:12px;">🏢</div>
+        <h3 class="font-heading font-bold mb-1" style="font-size:1rem;color:var(--text);">AI for Business Professionals</h3>
+        <div style="font-size:0.82rem;color:var(--violet);font-weight:500;margin-bottom:4px;">HP LIFE</div>
+        <div style="font-size:0.78rem;color:var(--muted);">Issued: January 2026</div>
+        <div style="font-size:0.7rem;color:rgba(232,234,246,0.3);margin-top:4px;font-family:'DM Sans',sans-serif;">ID: e761c791</div>
+      </div>
+
+      <div class="glass-card cert-card cert-pink p-7 reveal reveal-d2">
+        <div style="font-size:2.2rem;margin-bottom:12px;">💼</div>
+        <h3 class="font-heading font-bold mb-1" style="font-size:1rem;color:var(--text);">Ms Office Course (3 months)</h3>
+        <div style="font-size:0.82rem;color:var(--pink);font-weight:500;margin-bottom:4px;">Al Falah Technical Institute</div>
+        <div style="font-size:0.78rem;color:var(--muted);">Issued: March 2025</div>
+        <div style="font-size:0.7rem;color:rgba(232,234,246,0.3);margin-top:4px;font-family:'DM Sans',sans-serif;">ID: 0092 · Buner</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════════ -->
+<section id="testimonials" class="relative py-24 px-6 lg:px-12">
+  <div class="section-glow" style="background:var(--cyan);bottom:-200px;left:20%;opacity:0.04;"></div>
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <div class="section-label mb-4 reveal">Client Results</div>
+      <h2 class="section-title reveal reveal-d1">What Clients <span class="gradient-text">Say</span></h2>
+    </div>
+    <!-- Slider controls -->
+    <div class="flex items-center justify-between mb-6">
+      <div class="flex gap-3" id="testimonial-dots">
+        <div class="slider-dot active" data-index="0"></div>
+        <div class="slider-dot" data-index="1"></div>
+        <div class="slider-dot" data-index="2"></div>
+      </div>
+      <div class="flex gap-3">
+        <button class="slider-btn" id="t-prev" aria-label="Previous">&#8592;</button>
+        <button class="slider-btn" id="t-next" aria-label="Next">&#8594;</button>
+      </div>
+    </div>
+
+    <!-- Slider viewport -->
+    <div class="slider-viewport reveal">
+      <div class="slider-track" id="testimonial-track">
+
+        <div class="slide glass-card card-cyan p-8 flex flex-col">
+          <div class="stars mb-4">★★★★★</div>
+          <p style="font-size:0.92rem;color:var(--muted);line-height:1.75;flex:1;margin-bottom:24px;">"Waseem built us an AI email triage system that changed our entire operations. We went from 4 hours of daily manual sorting to zero. The system classifies 200+ emails per day, drafts replies, and sends WhatsApp summaries. Remarkable work."</p>
+          <div class="flex items-center gap-3" style="border-top:1px solid var(--glass-border);padding-top:20px;">
+            <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;color:#040510;flex-shrink:0;font-size:1.1rem;">A</div>
+            <div>
+              <div class="font-heading font-bold" style="font-size:0.9rem;color:var(--text);">Ahmed R.</div>
+              <div style="font-size:0.78rem;color:var(--muted);">CEO, Real Estate Agency — Dubai</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide glass-card card-violet p-8 flex flex-col">
+          <div class="stars mb-4">★★★★★</div>
+          <p style="font-size:0.92rem;color:var(--muted);line-height:1.75;flex:1;margin-bottom:24px;">"The agentic lead qualification pipeline processes our 5,000+ company list on autopilot. It visits multiple pages per company and makes smarter decisions than our junior team did manually. 90% less manual work. Absolute game-changer."</p>
+          <div class="flex items-center gap-3" style="border-top:1px solid var(--glass-border);padding-top:20px;">
+            <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--pink));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;color:#fff;flex-shrink:0;font-size:1.1rem;">S</div>
+            <div>
+              <div class="font-heading font-bold" style="font-size:0.9rem;color:var(--text);">Sara M.</div>
+              <div style="font-size:0.78rem;color:var(--muted);">Founder, 4K Projects — 3D Visualization</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide glass-card card-pink p-8 flex flex-col">
+          <div class="stars mb-4">★★★★★</div>
+          <p style="font-size:0.92rem;color:var(--muted);line-height:1.75;flex:1;margin-bottom:24px;">"ARIA v3.0 handles our entire customer support across WhatsApp and Telegram. 80% auto-resolved without human touch. Response time dropped from 4 hours to under 30 seconds. ROI was clear in week one. Highly recommend Waseem."</p>
+          <div class="flex items-center gap-3" style="border-top:1px solid var(--glass-border);padding-top:20px;">
+            <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--amber));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;color:#fff;flex-shrink:0;font-size:1.1rem;">K</div>
+            <div>
+              <div class="font-heading font-bold" style="font-size:0.9rem;color:var(--text);">Khalid T.</div>
+              <div style="font-size:0.78rem;color:var(--muted);">Operations Manager, SaaS Startup</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     CONTACT CTA
+═══════════════════════════════════════ -->
+<section id="contact" class="relative py-32 px-6 lg:px-12 overflow-hidden">
+  <div class="absolute inset-0" style="background:radial-gradient(ellipse 800px 500px at 50% 50%, rgba(0,245,212,0.05) 0%, rgba(139,92,246,0.04) 50%, transparent 100%);pointer-events:none;"></div>
+  <div class="absolute inset-0" style="background:radial-gradient(ellipse 400px 400px at 30% 70%, rgba(244,114,182,0.04) 0%, transparent 70%);pointer-events:none;"></div>
+  <div style="position:absolute;inset:0;border-top:1px solid rgba(255,255,255,0.05);pointer-events:none;"></div>
+
+  <div class="max-w-3xl mx-auto text-center">
+    <div class="urgency-pill mb-8 inline-flex reveal">⚡ Only 2 project slots open this month</div>
+
+    <h2 class="font-heading font-extrabold mb-6 reveal reveal-d1" style="font-size:clamp(1.6rem,3.5vw,2.6rem);letter-spacing:-0.03em;color:var(--text);">
+      Ready to Build Something<br><span class="gradient-text">Remarkable?</span>
+    </h2>
+
+    <p class="mb-4 reveal reveal-d2" style="font-size:1.05rem;color:var(--muted);max-width:480px;margin-left:auto;margin-right:auto;">
+      Let's turn your manual processes into intelligent, self-running systems that work 24/7.
+    </p>
+
+    <div class="flex flex-wrap items-center justify-center gap-3 mb-10 reveal reveal-d3" style="font-size:0.82rem;color:var(--muted);">
+      <span>🔒 Rising Talent — Verified on Upwork</span>
+      <span style="color:rgba(255,255,255,0.2);">|</span>
+      <span>⚡ Responds in &lt;2 hours</span>
+      <span style="color:rgba(255,255,255,0.2);">|</span>
+      <span>📍 Pakistan (Islamabad area)</span>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-4 reveal reveal-d4">
+      <a href="https://lnkd.in/dHrDuYc4" target="_blank" rel="noopener" class="btn-primary">🚀 Hire on Upwork</a>
+      <a href="https://wa.me/923359984039" target="_blank" rel="noopener" class="btn-whatsapp">💬 WhatsApp Me</a>
+      <a href="mailto:khanwkwaseem115@gmail.com" class="btn-email">✉️ Email Me</a>
+    </div>
+
+    <p class="mt-8 reveal reveal-d5" style="font-size:0.8rem;color:rgba(232,234,246,0.3);">
+      Or call/text: +92 335 9984039 · +92 342 8260149
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════ -->
+<footer style="border-top:1px solid rgba(255,255,255,0.05);padding:48px 24px;">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <div class="font-heading font-extrabold text-2xl mb-1" style="color:var(--cyan);">WK.</div>
+        <div style="font-size:0.8rem;color:var(--muted);">AI Automation Engineer · n8n + Claude Code · Pakistan</div>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="https://lnkd.in/dHrDuYc4" target="_blank" rel="noopener" class="nav-link text-sm">Upwork</a>
+        <a href="https://www.linkedin.com/in/waseem-khanwk-289989320" target="_blank" rel="noopener" class="nav-link text-sm">LinkedIn</a>
+        <a href="https://wa.me/923359984039" target="_blank" rel="noopener" class="nav-link text-sm">WhatsApp</a>
+        <a href="mailto:khanwkwaseem115@gmail.com" class="nav-link text-sm">Email</a>
+      </div>
+      <div style="font-size:0.78rem;color:rgba(232,234,246,0.3);">© 2026 Waseem Khan. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════ -->
+<script>
+(function() {
+  // ─── Theme Toggle ────────────────────────────────────
+  const themeBtn = document.getElementById('theme-toggle');
+  const html = document.documentElement;
+  const saved = localStorage.getItem('theme');
+  if (saved === 'light') { html.classList.add('light'); themeBtn.textContent = '☀️'; }
+  themeBtn.addEventListener('click', () => {
+    const isLight = html.classList.toggle('light');
+    themeBtn.textContent = isLight ? '☀️' : '🌙';
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  });
+
+  // ─── Testimonial Slider ───────────────────────────────
+  const track = document.getElementById('testimonial-track');
+  const dots = document.querySelectorAll('#testimonial-dots .slider-dot');
+  let current = 0;
+
+  function slidesPerView() {
+    if (window.innerWidth >= 1024) return 3;
+    if (window.innerWidth >= 768) return 2;
+    return 1;
+  }
+
+  function updateSlider() {
+    const perView = slidesPerView();
+    const slideEl = track.querySelector('.slide');
+    if (!slideEl) return;
+    const slideW = slideEl.offsetWidth + 24; // + gap
+    track.style.transform = `translateX(-${current * slideW}px)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  function maxIndex() {
+    return Math.max(0, track.querySelectorAll('.slide').length - slidesPerView());
+  }
+
+  document.getElementById('t-next').addEventListener('click', () => {
+    current = current >= maxIndex() ? 0 : current + 1;
+    updateSlider();
+  });
+  document.getElementById('t-prev').addEventListener('click', () => {
+    current = current <= 0 ? maxIndex() : current - 1;
+    updateSlider();
+  });
+  dots.forEach(d => d.addEventListener('click', () => {
+    current = parseInt(d.dataset.index);
+    updateSlider();
+  }));
+  window.addEventListener('resize', () => { current = 0; updateSlider(); });
+
+  // Auto-advance every 5 seconds
+  setInterval(() => {
+    current = current >= maxIndex() ? 0 : current + 1;
+    updateSlider();
+  }, 5000);
+
+  // ─── Custom Cursor ───────────────────────────────────
+  const dot = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  let rx = 0, ry = 0, mx = 0, my = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.left = mx + 'px';
+    dot.style.top = my + 'px';
+  });
+
+  function lerpCursor() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(lerpCursor);
+  }
+  lerpCursor();
+
+  document.querySelectorAll('a, button, .glass-card, .portfolio-card').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+  });
+
+  // ─── Particle Canvas ─────────────────────────────────
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  const PARTICLE_COUNT = 70;
+  const COLORS = ['rgba(0,245,212,0.7)', 'rgba(139,92,246,0.7)', 'rgba(244,114,182,0.5)'];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 2 + 1,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)]
+    });
+  }
+
+  function drawParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+      if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+    });
+    // Connect nearby particles
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 130) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(0,245,212,${0.08 * (1 - dist / 130)})`;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(drawParticles);
+  }
+  drawParticles();
+
+  // ─── Nav scroll ──────────────────────────────────────
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  }, { passive: true });
+
+  // ─── Mobile hamburger ─────────────────────────────────
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const hb1 = document.getElementById('hb1');
+  const hb2 = document.getElementById('hb2');
+  const hb3 = document.getElementById('hb3');
+  let menuOpen = false;
+
+  hamburger.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.classList.toggle('open', menuOpen);
+    hb1.style.transform = menuOpen ? 'translateY(8px) rotate(45deg)' : '';
+    hb2.style.opacity = menuOpen ? '0' : '1';
+    hb3.style.transform = menuOpen ? 'translateY(-8px) rotate(-45deg)' : '';
+  });
+
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menuOpen = false;
+    mobileMenu.classList.remove('open');
+    hb1.style.transform = hb3.style.transform = '';
+    hb2.style.opacity = '1';
+  }));
+
+  // ─── Scroll Reveal ────────────────────────────────────
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); revealObserver.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // ─── Count-Up ─────────────────────────────────────────
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+
+  function animateCountUp(el) {
+    const target = parseInt(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    const duration = 1500;
+    const start = performance.now();
+    function update(now) {
+      const t = Math.min((now - start) / duration, 1);
+      el.textContent = Math.floor(easeOut(t) * target) + suffix;
+      if (t < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  const countObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { animateCountUp(e.target); countObserver.unobserve(e.target); } });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.count-up').forEach(el => countObserver.observe(el));
+
+  // ─── Skill bars ──────────────────────────────────────
+  const barObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const w = e.target.dataset.width;
+        setTimeout(() => { e.target.style.width = w + '%'; }, 200);
+        barObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.skill-bar-fill').forEach(el => barObserver.observe(el));
+
+  // ─── Service icon hover ───────────────────────────────
+  document.querySelectorAll('.glass-card').forEach(card => {
+    const icon = card.querySelector('.service-icon');
+    if (!icon) return;
+    card.addEventListener('mouseenter', () => { icon.style.transform = 'scale(1.2) rotate(5deg)'; });
+    card.addEventListener('mouseleave', () => { icon.style.transform = ''; });
+  });
+
+  // ─── Portfolio Modal ─────────────────────────────────
+  const backdrop = document.getElementById('modal-backdrop');
+  const modalClose = document.getElementById('modal-close');
+
+  document.querySelectorAll('.portfolio-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.getElementById('modal-title').textContent = card.dataset.title || '';
+      document.getElementById('modal-type').textContent = card.dataset.type || '';
+      document.getElementById('modal-desc').textContent = card.dataset.desc || '';
+      document.getElementById('modal-features').textContent = card.dataset.features || '';
+      document.getElementById('modal-stack').textContent = card.dataset.stack || '';
+      document.getElementById('modal-result').textContent = card.dataset.result || '';
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeModal() {
+    backdrop.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  modalClose.addEventListener('click', closeModal);
+  backdrop.addEventListener('click', e => { if (e.target === backdrop) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // ─── Active nav link ─────────────────────────────────
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => {
+          l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id);
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => sectionObserver.observe(s));
+
+})();
+</script>
+</body>
+</html>
